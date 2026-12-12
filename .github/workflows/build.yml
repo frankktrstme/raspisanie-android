@@ -36,7 +36,9 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Build APK
+            - name: Fix Java target
+        run: |
+          sed -i '/android {/a\    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }' "$PROJECT_DIR/app/build.gradle.kts"- name: Build APK
         run: gradle assembleDebug
         working-directory: ${{ env.PROJECT_DIR }}
 
